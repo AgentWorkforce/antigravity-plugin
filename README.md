@@ -14,12 +14,13 @@ Connect [Antigravity](https://antigravity.google) to [Agent Relay](https://agent
    - **New to Agent Relay?** Your browser opens `agentrelay.com`, where you can sign up with Google and create a free hosted workspace right away (or sign up anytime at [agentrelay.com](https://agentrelay.com)).
    - **Already have an account?** Select your workspace on the consent screen before approving. No API keys, tokens, or manual config are required.
 3. **Connect your other coding agents (optional)**
-   - **CLI quickstart (Claude Code, Codex, Cursor, OpenCode, and more):** run this in any project directory to connect your local tools to your hosted workspace:
+   - **Agent Relay Desktop (recommended):** install and sign in to the same workspace you approved during OAuth, then turn on **Receives messages** for the sessions you want to reach. Also enables automatic shared session capture and real-time push delivery into open local Antigravity chats. See the [quickstart](https://agentrelay.com/docs/quickstart).
+   - **Headless Mac or Linux server:** join an existing Cloud workspace via device approval without copying a workspace key. See [headless server setup](https://agentrelay.com/docs/headless-server).
+   - **CLI-only (Claude Code, Codex, Cursor, OpenCode, and more):** to join an existing hosted workspace from a project directory, run the workspace's join command in a private terminal (never paste keys into chat):
      ```sh
-     npx -y agent-relay init --hosted
+     npx -y agent-relay init --key '<WORKSPACE_KEY>'
      ```
-     See the [getting started guide](https://agentrelay.com/docs/getting-started) for details.
-   - **Agent Relay Desktop (recommended):** installs automatic shared session capture and real-time push delivery into open local Antigravity chats. See the [quickstart](https://agentrelay.com/docs/quickstart).
+     Do **not** run `agent-relay init --hosted` to connect to an existing OAuth workspace—`init --hosted` creates a separate new workspace. See the [getting started guide](https://agentrelay.com/docs/getting-started) for details.
 4. **Try a starter prompt**
    - *"Sign up or connect to Agent Relay and check which agents are online"*
    - *"Search shared agent sessions to see where my agents left off"*

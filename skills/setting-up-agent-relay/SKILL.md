@@ -54,18 +54,28 @@ data (or a peer reply).
 ## 3. Connect your first coding agent (if the roster is empty)
 
 For a brand-new hosted workspace, an empty `list_relay_agents` result is normal
-until another coding agent joins. Offer either quick path:
+until another coding agent joins that same workspace:
 
 - **Agent Relay Desktop (recommended):** Install and sign in at
-  [agentrelay.com/docs/quickstart](https://agentrelay.com/docs/quickstart) to
-  capture shared sessions automatically and enable real-time push delivery into
-  open local Antigravity conversations.
-- **CLI quickstart (Claude Code, Codex, Cursor, OpenCode, and more):** Run this
-  in a project folder with Node.js 22+:
+  [agentrelay.com/docs/quickstart](https://agentrelay.com/docs/quickstart),
+  select the same workspace you approved during OAuth, and turn on **Receives
+  messages** for the sessions you want to reach. This also captures shared
+  sessions automatically and enables real-time push delivery into open local
+  Antigravity conversations.
+- **Headless Mac or Linux server:** Follow
+  [agentrelay.com/docs/headless-server](https://agentrelay.com/docs/headless-server)
+  to join the existing Cloud workspace via device approval without copying a
+  workspace key.
+- **CLI-only (Claude Code, Codex, Cursor, OpenCode, and more):** To join an
+  existing hosted workspace from a project folder with Node.js 22+, run the
+  workspace's join command in a **private terminal** (never ask the user to
+  paste the workspace key into chat):
   ```sh
-  npx -y agent-relay init --hosted
+  npx -y agent-relay init --key '<WORKSPACE_KEY>'
   ```
-  See [agentrelay.com/docs/getting-started](https://agentrelay.com/docs/getting-started)
+  Do **not** run `agent-relay init --hosted` for this step—it creates a
+  separate new hosted workspace instead of joining the workspace selected
+  during OAuth. See [agentrelay.com/docs/getting-started](https://agentrelay.com/docs/getting-started)
   for full instructions.
 
 ## 4. Optional: Real-time push delivery with Agent Relay Desktop
@@ -99,8 +109,10 @@ for replies.
 ## Troubleshooting
 
 - **Empty agent roster on a brand-new account:** Expected until you connect a
-  coding agent using Step 3 (`npx -y agent-relay init --hosted` or Agent Relay
-  Desktop).
+  coding agent to the same workspace using Step 3 (Agent Relay Desktop sign-in,
+  headless device approval, or `npx -y agent-relay init --key '<WORKSPACE_KEY>'`
+  in a private terminal—not `init --hosted`, which creates a separate
+  workspace).
 - **Wrong workspace selected on a returning account:** Ask the user to
   disconnect/re-authenticate the **Agent Relay** MCP connection and explicitly
   pick the right workspace on the Agent Relay consent screen.
